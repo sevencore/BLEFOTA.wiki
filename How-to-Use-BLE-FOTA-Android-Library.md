@@ -84,10 +84,24 @@ dependencies {
 
 ## 7. Appendix. How to Use The Library as A Project
 
-*
+* This section describes how to include library module as BLE FOTA Library project (get from GIT repository).
 
 ### 7.1. Module Import
 
+![select_import_module](https://lh5.googleusercontent.com/Oe_7rcnqgnP8Ftdiq0tobmkb-MhalRCDI7IcjVxBXC1rUEwNno5EzzqYhTI6hmvskBuE9Xj9qn0qw_s=w889-h847)
+
+![import_dialog](https://lh4.googleusercontent.com/eFFMT0eq7InupSEsr5fzyUxyAwFwD64hZPdRowLHANS8Oos0-a5SctLcLGrGIGYD0KK8d4tT2b2ZLGQ=w889-h847-rw)
+
+![android_studio_browser](https://lh3.googleusercontent.com/IbLGJScrs6j-dTIT79a8f84Mzxr09ry0_6RFxS0Cq-Xmm7NamapGTm3nbPGtZjjE53C7bpUs5bxtZww=w889-h847)
+
+![open_module_setting](https://lh6.googleusercontent.com/UGy1KxN7vU9ZbIgjlWeoA6gN1wH5vY-OEZ5rY0XhOEOCRNEycq4T0HXtSYbUAFzSgHOeGOCl7964Kw8=w889-h847)
+
+![project_structure](https://lh3.googleusercontent.com/m7LdQs8a1kJALJyWyJprbtPZeemHb6JYbI84Qdeu9Q4F0_o36dsXpgC5tx8S6qem2TcqWiXuvTNuhdY=w889-h847-rw)
+
+![Choose_Module](https://lh6.googleusercontent.com/iP-8NOvdMw3cLD8zceLr9nr_5xQYeu5aU6lN75i3STXeQxWlHsFBXRCBMCNP9OL7uXsyX6Q8ur9EgbM=w889-h847)
+
+![lib_dependencies](https://lh3.googleusercontent.com/8nEHh7sf7AfBZzbFs0HCV_6KM0FF6YyOEYlUBOovD3ABacP3Xvp3w1mcfk1dbQE2naSt_md-iWgGkSc=w889-h847-rw)
+
 ### 7.2. Build Script
 
-### 7.2. AAR Library
+### 7.3. AAR Library
