@@ -15,6 +15,8 @@
 
 ### 3.1. BLE FOTA (Firmware Upgrade) Profile
 
+* [BLE FOTA Profile Overview] (https://github.com/sevencore/BLEFOTA/wiki/BLE-FOTA-Profile-Overview "BLE FOTA Profile Overview")
+
 ### 3.2. IoT BLE Module Part
 
 * [External Processor Host Application] (https://developer.mbed.org/teams/BLE-FOTA/wiki/external_processor_host_app "SC-BF-Ext Module Host Application")
