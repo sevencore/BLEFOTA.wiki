@@ -81,3 +81,13 @@ dependencies {
     compile "kr.co.sevencore.blefotalib:blefotalib-release:1.0@aar" // Package Name:Library File Name:Version@aar
 }
 </pre></code>
+
+## 7. Appendix. How to Use The Library as A Project
+
+*
+
+### 7.1. Module Import
+
+### 7.2. Build Script
+
+### 7.2. AAR Library
