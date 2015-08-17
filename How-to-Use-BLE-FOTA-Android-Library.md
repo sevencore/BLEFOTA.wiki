@@ -89,17 +89,17 @@ dependencies {
 
 ### 7.1. Module Import
 
-![select_import_module](https://https://lh6.googleusercontent.com/acwPsmCjQQb5Mfej5NPqXZv0P0WG7fYEF0Gu2fsKWQ8ZjtXxpg--Ny00JrweFchAxhg7s-ptVsejXTI=w1834-h875)
+![select_import_module](https://lh5.googleusercontent.com/boEYxhwSBg8kpWOa9i2mdC1Fo38nq78ehH9ZQnbyxve5XNOY6-GRG9iKZUfaeAgTPstENKqoC6F4vO8=w1834-h875)
 
-![import_dialog](https://lh4.googleusercontent.com/eFFMT0eq7InupSEsr5fzyUxyAwFwD64hZPdRowLHANS8Oos0-a5SctLcLGrGIGYD0KK8d4tT2b2ZLGQ=w889-h847-rw)
+![import_dialog](https://lh3.googleusercontent.com/XVmAjEqML4m0gxkdQLhhFxTch9-BEdU7XFzPv3Remr9iGzD0gYwjFVl8e3FFNunOq90C04m9zjWkWxk=w1097-h567-rw)
 
-![android_studio_browser](https://lh3.googleusercontent.com/IbLGJScrs6j-dTIT79a8f84Mzxr09ry0_6RFxS0Cq-Xmm7NamapGTm3nbPGtZjjE53C7bpUs5bxtZww=w889-h847)
+![android_studio_browser](https://lh3.googleusercontent.com/E7v2F-PUKXbWiZgmTeyIeQ8EPH1UzesrHOatwzys6bjF4dDYAv8TMH88Oax0_gNZKrcxmDT476y5E1Q=w889-h847)
 
-![open_module_setting](https://lh6.googleusercontent.com/UGy1KxN7vU9ZbIgjlWeoA6gN1wH5vY-OEZ5rY0XhOEOCRNEycq4T0HXtSYbUAFzSgHOeGOCl7964Kw8=w889-h847)
+![open_module_setting](https://lh3.googleusercontent.com/95tiJGgwOFQoCDSRez2gK9Kzpkfzv4UN6aOgnFZY-XqusknoGTNxuws6b0YHBOJLO5VZPcWEDdFmHAI=w889-h847)
 
-![project_structure](https://lh3.googleusercontent.com/m7LdQs8a1kJALJyWyJprbtPZeemHb6JYbI84Qdeu9Q4F0_o36dsXpgC5tx8S6qem2TcqWiXuvTNuhdY=w889-h847-rw)
+![project_structure](https://lh6.googleusercontent.com/7umn5ajkc3qo0iWh_76kvvQebBT3IclfyXuQsDKuXAJJolMujzkvEFlUaIpUZY7X4BZyKq7eJwwarzA=w889-h847-rw)
 
-![Choose_Module](https://lh6.googleusercontent.com/iP-8NOvdMw3cLD8zceLr9nr_5xQYeu5aU6lN75i3STXeQxWlHsFBXRCBMCNP9OL7uXsyX6Q8ur9EgbM=w889-h847)
+![Choose_Module](https://lh5.googleusercontent.com/SeB09RuX5JsbMjrLtQEYtC8HksF1-RyCHL8VL2YRyADvatbNbxXL9Ex8x9cgUXlEbMhRas1YqOr8Tv8=w889-h847-rw)
 
 ![lib_dependencies](https://lh3.googleusercontent.com/8nEHh7sf7AfBZzbFs0HCV_6KM0FF6YyOEYlUBOovD3ABacP3Xvp3w1mcfk1dbQE2naSt_md-iWgGkSc=w889-h847-rw)
 
