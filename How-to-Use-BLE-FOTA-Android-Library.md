@@ -1,0 +1,83 @@
+# How to Use BLE FOTA Android Library
+
+## 0. Revision History
+
+* July. 30th 2015, Initial Draft
+
+## 1. Module Repository Information
+
+[BLE FOTA Android Library Repository] (https://github.com/sevencore/BLEFOTA "GIT HUB Repository")
+
+## 2. Introduction
+
+* This document explains how to include BLE FOTA Library in the main application as a library.
+
+## 3. Module Description
+
+* Firmware download manager module of android side to be used for BLE FOTA Library of AAR format.
+
+## 4. Release Information
+
+* __Version Name__ 1.0
+* __Version Code__ 1
+* __Minimum Android SDK Version Requirement__ 18
+* __Target Android SDK Version__ 21
+* __Compile Android SDK Version__ 21
+* __Build Tools Version__ 21.1.1
+
+## 5. Development Environment
+
+* __IDE__ Android Studio 1.2.2, Gradle 1.0.0
+* __Java__ JDK 1.8.0_25
+
+## 6. How to Use The Library
+
+* This section explain how to include BLE FOTA Library of AAR file format in the main app project.
+
+### 6.1. Module Import
+
+* ARR file is located at "app/libs" of the main project directory (e.g. Figure 6.1).
+
+![aar file location](https://lh4.googleusercontent.com/9UXOp4mUmj_0G94YOrXuem01mAG4Sx50VFLpgAtLukGOozvH7Nva7DTyhbmGOujxBOPNoK0AWx9Lm58=w1097-h847)
+Figure 6.1 AAR File Location
+
+### 6.2. Build Script
+
+* Modify build.gradle (Module: app) in the Gradle Scripts by using android studio.
+
+<pre><code class="java">
+apply plugin: 'com.android.application'
+
+android {
+    compileSdkVersion 20
+    buildToolsVersion "21.1.1"
+    defaultConfig {
+        applicationId "kr.co.sevencore.blefota" // Sample Project Package
+        minSdkVersion 18
+        targetSdkVersion 20
+        versionCode 1
+        versionName "1.0"
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+    productFlavors {
+    }
+}
+
+repositories {
+    mavenCentral()
+    flatDir {
+        dirs "libs"
+    }
+}
+
+dependencies {
+    compile fileTree(dir: 'libs', include: ['*.jar'])
+    compile 'com.android.support:support-v4:21.0.3'
+    compile "kr.co.sevencore.blefotalib:blefotalib-release:1.0@aar" // Package Name:Library File Name:Version@aar
+}
+</pre></code>
