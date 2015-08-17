@@ -39,6 +39,7 @@
 * ARR file is located at "app/libs" of the main project directory (e.g. Figure 6.1).
 
 ![aar file location](https://lh4.googleusercontent.com/9UXOp4mUmj_0G94YOrXuem01mAG4Sx50VFLpgAtLukGOozvH7Nva7DTyhbmGOujxBOPNoK0AWx9Lm58=w1097-h847)
+
 Figure 6.1 AAR File Location
 
 ### 6.2. Build Script
@@ -88,7 +89,6 @@ dependencies {
 
 ### 7.1. Module Import
 
-Xj9qn0qw_s=w889-h847)
 ![select_import_module](https://lh5.googleusercontent.com/Oe_7rcnqgnP8Ftdiq0tobmkb-MhalRCDI7IcjVxBXC1rUEwNno5EzzqYhTI6hmvskBuE9Xj9qn0qw_s=w889-h847)
 
 ![import_dialog](https://lh4.googleusercontent.com/eFFMT0eq7InupSEsr5fzyUxyAwFwD64hZPdRowLHANS8Oos0-a5SctLcLGrGIGYD0KK8d4tT2b2ZLGQ=w889-h847-rw)
