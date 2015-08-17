@@ -23,4 +23,7 @@
 
 ### 3.3. Android Application Part
 
+* [How to Use BLE FOTA Android Library] (https://github.com/sevencore/BLEFOTA/wiki/How-to-Use-BLE-FOTA-Android-Library "How to Use BLE FOTA Android Library")
+
 ### 3.4. BLE FOTA Solution
+
