@@ -273,3 +273,603 @@ _Table 4.13 Enum: UploadCode_
 * [[IBflDeviceScanSvc interface]]
 * [[IBflFwDownloadSvc interface]]
 * [[IBflUploadSvc interface]]
+
+## 5. Use Case
+
+BLE FOTA Library for android use example.
+
+### 5.1. AndroidManifest.xml
+
+* Android feature & permissions 
+
+_Table 5.1 Feature List_
+
+|Feature |Description |Note |
+|---|---|---|
+|android.hardware.bluetooth_le |Application is available to Bluetooth Low Energy(BLE) radio |required="true" |
+
+_Table 5.2 Permission List_
+
+|Permission |Description |Note |
+|---|---|---|
+|android.permission.BLUETOOTH |Enable Bluetooth pairing. | |
+|android.permission.BLUETOOTH_ADMIN |Enable Bluetooth pair device scanning. | |
+|android.permission.READ_PHONE_STATE |Enable to access phone state by read only. | |
+|android.permission.INTERNET |Enable to open network socket. | |
+|android.permission.ACCESS_NETWORK_STATE |Enable to access network information. | |
+|android.permission.ACCESS_WIFI_STATE |Enable to access WiFi network information. | |
+|android.permission.READ_EXTERNAL_STORAGE |Enable to read external memory. | |
+|android.permission.WRITE_EXTERNAL_STORAGE |Enable to write external memory. | |
+|android.permission.WAKE_LOCK |Enable to activate processor in sleep mode. | |
+
+h3. 5.2. Bluetooth & Network Support 
+
+* "+LINK: Sample code of BLE+":http://developer.android.com/samples/BluetoothLeGatt/src/com.example.android.bluetoothlegatt/DeviceScanActivity.html
+
+<pre><code class="java">
+    // 중략..
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        // Use this check to determine whether BLE is supported on the device.
+        // Then you can selectively disable BLE-related features.
+        if (!getPackageManager().hasSystemFeature(PackageManager.FEATURE_BLUETOOTH_LE)) {
+            Toast.makeText(this, R.string.ble_not_supported, Toast.LENGTH_SHORT).show();
+            finish();
+        }
+
+        // Getting Bluetooth adapter of BLE setting up(support check & activation).
+        // Initializes a Bluetooth adapter.
+        // For API level 18 and above, get a reference to BluetoothAdapter through BluetoothManager.
+        final BluetoothManager bluetoothManager =
+                (BluetoothManager) getSystemService(Context.BLUETOOTH_SERVICE);
+        mBluetoothAdapter = bluetoothManager.getAdapter();
+
+        if (mBluetoothAdapter == null) {
+            Toast.makeText(this, R.string.error_bluetooth_not_supported, Toast.LENGTH_SHORT).show();
+            finish();
+            return;
+        }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Bluetooth activation of BLE setting up(support check & activation).
+        // Ensures Bluetooth is enabled on the device.
+        // If Bluetooth is not currently enabled, fire an intent to display a dialog asking the user to grant permission to enable it.
+        if (!mBluetoothAdapter.isEnabled()) {
+            Intent enableBtIntent = new Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE);
+            startActivityForResult(enableBtIntent, REQUEST_ENABLE_BT);
+        }
+
+        // Check WiFi enabled.
+        mContext = getApplicationContext();
+        if (!checkWiFiOn(mContext)) {
+            Intent enableWiFiIntent = new Intent(Settings.ACTION_WIFI_SETTINGS);
+            startActivityForResult(enableWiFiIntent, REQUEST_ENABLE_WIFI);
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        // User chose not to enable Bluetooth.
+        if (requestCode == REQUEST_ENABLE_BT && resultCode == Activity.RESULT_CANCELED) {
+            finish();
+            return;
+        }
+        // User chose not to enable WiFi.
+        if (requestCode == REQUEST_ENABLE_WIFI && resultCode == Activity.RESULT_CANCELED) {
+            //finish();
+            return;
+        }
+        super.onActivityResult(requestCode, resultCode, data);
+    }
+
+    /**
+     * Check WiFi enabled.
+     * @param context is Context of the application.
+     * @return WiFi state enabled or not by boolean value.
+     */
+    private boolean checkWiFiOn(Context context) {
+        WifiManager wifiManager = (WifiManager) context.getSystemService(context.WIFI_SERVICE);
+
+        return wifiManager.isWifiEnabled();
+    }
+
+    // 중략.. 
+</code></pre>
+
+h3. 5.3. BLE Device Scanning
+
+<pre><code class="java">
+    // 중략..
+
+    private static BflDeviceScanner sBflDeviceScanner;
+
+    /**
+     * Scanning service initialization result callback.
+     */
+    BflDeviceScanner.OnScanningSvcInit mScanningSvcInit = new BflDeviceScanner.OnScanningSvcInit() {
+        @Override
+        public void onScanningSvcInit(boolean initResult) {
+            if (!initResult) {
+                // If BLE related features is not supported, finish the app.
+                getActivity().finish();
+            }
+        }
+    };
+
+    /**
+     * Scanning state callback.
+     */
+    BflDeviceScanner.OnScanningState mScanningState = new BflDeviceScanner.OnScanningState() {
+        @Override
+        public void onScanningState(boolean state) {
+            mScanning = state;
+            try {
+                getFragmentManager().invalidateOptionsMenu();
+            } catch(NullPointerException e) {
+                e.printStackTrace();
+            }
+        }
+    };
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        mContext = getActivity().getApplicationContext();
+        // Create BLE FOTA Library scanner object & register callbacks.
+        sBflDeviceScanner = new BflDeviceScanner(mContext);
+        sBflDeviceScanner.setOnScanningSvcInit(mScanningSvcInit);
+        sBflDeviceScanner.setOnScanningState(mScanningState);
+    }
+
+    @Override
+    public void onActivityCreated(Bundle savedInstanceState) {
+        super.onActivityCreated(savedInstanceState);
+
+        ListView listView;
+        // Initialize & set BLE FOTA Library list view adapter.
+        sBflDeviceScanner.createAdapter(mContext);
+        listView = (ListView) mView.findViewById(R.id.list);
+        listView.setAdapter(sBflDeviceScanner.sLeDeviceListAdapter);
+
+        listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
+                mCallback.onDeviceSelected(i);
+            }
+        });
+
+        // Connect BLE FOTA Library device scan service.
+        sBflDeviceScanner.connectScanSvc();
+    }
+
+    // 중략..
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        switch (item.getItemId()) {
+            case R.id.menu_scan:
+                // Start BLE FOTA Library device scanning using service.
+                //sBflDeviceScanner.startScanning(); // Default scan period: 10000
+                sBflDeviceScanner.startScanning(10000);
+
+                break;
+
+            case R.id.menu_stop:
+                // Stop BLE FOTA Library device scanning.
+                sBflDeviceScanner.stopScanning();
+
+                getActivity().invalidateOptionsMenu();
+                break;
+        }
+        return true;
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+
+        // Register BLE FOTA Library device scan service.
+        sBflDeviceScanner.registerBflScanReceiver();
+    }
+
+    @Override
+    public void onPause() {
+        super.onPause();
+
+        // Clear BLE FOTA Library device list adapter.
+        sBflDeviceScanner.sLeDeviceListAdapter.clear();
+        sBflDeviceScanner.sLeDeviceListAdapter.notifyDataSetChanged();
+    }
+
+    @Override
+    public void onDestroy() {
+        super.onDestroy();
+
+        // Unregister BLE FOTA Library device scan service receiver.
+        sBflDeviceScanner.unregisterBflScanReceiver();
+        sBflDeviceScanner.stopScanning();
+
+        // Disconnect BLE FOTA Library device scan service.
+        sBflDeviceScanner.disconnectScanSvc();
+    }
+
+    // 중략..
+</code></pre>
+
+h3. 5.4. Firmware Download to The Smart Device & Firmware Upload to The BLE Device
+
+* Firmware Download 및 Upload를 하기 위한 BLE FOTA Library for Android의 주요 API는 다음과 같이 사용된다.
+
+<pre><code class="java">
+    // 중략..
+
+    private static BflFwUploader sBflFwUploader;
+    private static BflFwDownloader sBflFwDownloader;
+
+    // 중략..
+
+    /**
+     * Firmware download service initialization result callback.
+     */
+    BflFwDownloader.OnDownloadSvcInit mDownloadSvcInit = new BflFwDownloader.OnDownloadSvcInit() {
+        @Override
+        public void onDownloadSvcInit(boolean initResult) {
+            if (!initResult) {
+                // TODO: If you want to enable a network state by a user, use onActivityResult method and so on here.
+                Log.e(TAG, "BLE FOTA Library Firmware Download Service is not started.");
+            }
+        }
+    };
+
+    /**
+     * Firmware information from the server callback.
+     */
+    BflFwDownloader.OnFirmwareInfoListener mFirmwareInfoListener = new BflFwDownloader.OnFirmwareInfoListener() {
+        @Override
+        public void onFirmwareInfoListener(String code, String info) {
+            if (DownloadCode.SERVER_CONN_ERROR_UNKNOWN_DEVICE.getCode().equals(info)) {
+                Toast.makeText(getActivity().getApplicationContext(),
+                        "Bluetooth device is not registered with the server.", Toast.LENGTH_SHORT).show();
+            } else if (DownloadCode.FIRMWARE_DOWNLOAD_ERROR_INVALIDATE_DATA.getCode().equals(info)) {
+                Toast.makeText(getActivity().getApplicationContext(),
+                        "Existing file is invalid data. Start firmware download again.", Toast.LENGTH_SHORT).show();
+            }
+        }
+    };
+
+    /**
+     * Firmware download progress callback.
+     */
+    BflFwDownloader.OnProgressCountListener mProgressCountListener = new BflFwDownloader.OnProgressCountListener() {
+        @Override
+        public void onProgressCountListener(String state, int size) {
+            if (DownloadCode.FIRMWARE_DOWNLOAD_PROCESS_STARTING_DOWNLOAD.getCode().equals(state)) {
+                mFirmwareSize = size;
+                mProgressFlag = true; // 다운로드 상태를 나타내기 위한 progress bar의 활성화를 위한 boolean type 플래그.
+                Log.i(TAG, "Firmware data download started from the server. " +
+                        "Firmware data size: " + size);
+
+                // Execute firmware download progress dialog.
+                mFirmwareDownloadProgress = new FirmwareDownloadProgress();
+                mFirmwareDownloadProgress.executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR);
+
+            } else if (DownloadCode.FIRMWARE_DOWNLOAD_PROGRESSING.getCode().equals(state)) {
+                mProgressCount = size;
+
+            } else if (DownloadCode.FIRMWARE_DOWNLOAD_PROCESS_FINISHING_DOWNLOAD.getCode().equals(state)) {
+                mProgressFlag = false;
+                mProgressCount = size;
+                Log.i(TAG, "Firmware data download finished.");
+            }
+        }
+    };
+
+    /**
+     * Firmware upload service initialization result callback.
+     */
+    BflFwUploader.OnUploadSvcInit mUploadSvcInit = new BflFwUploader.OnUploadSvcInit() {
+        @Override
+        public void onUploadSvcInit(boolean initResult) {
+            if (!initResult) {
+                Log.e(TAG, "BLE FOTA Library Firmware Upload Service is not started.");
+                //getActivity().finish();
+            }
+        }
+    };
+
+    /**
+     * BLE connection state callback.
+     */
+    BflFwUploader.OnConnectionState mConnectionStateListener = new BflFwUploader.OnConnectionState() {
+        @Override
+        public void onConnectionState(boolean state) {
+            mConnected = state; // BLE connection 상태를 업데이트 하기 위한 boolean type 플래그.
+
+            if (state) {
+                updateConnectionState(R.string.connected);
+                getActivity().invalidateOptionsMenu(); // BLE connection 및 생성 및 소멸을 위한 버튼 상태의 업데이트.
+
+                // Firmware file selection is activated, when connection is created.
+                if (mFotaButton != null) {
+                    mFotaButton.setEnabled(true);
+                }
+            } else {
+                updateConnectionState(R.string.disconnected);
+                getActivity().invalidateOptionsMenu();
+
+                clearDataField(); // BLE connection의 소멸에 따라 출력되던 정보를 clear 함.
+                mIsClickable = true; // FOTA 수행을 위한 button의 double click 및 FOTA 수행 중 클릭 오류를 방지하기 위한 boolean type 플래그.
+
+                if (mFotaButton != null) {
+                    mFotaButton.setEnabled(false);
+                }
+            }
+        }
+    };
+
+    /**
+     * The adapter of GATT service list update callback.
+     */
+    BflFwUploader.OnUpdateGattServiceListener mUpdateGattServiceListener = new BflFwUploader.OnUpdateGattServiceListener() {
+        @Override
+        public void onUpdateGattServiceListener(SimpleExpandableListAdapter gattServiceAdapter) {
+            displayGattServices(gattServiceAdapter);
+        }
+    };
+
+    /**
+     * Device and firmware status related information callback.
+     */
+    BflFwUploader.OnDeviceInfoListener mDeviceInfoListener = new BflFwUploader.OnDeviceInfoListener() {
+        @Override
+        public void onDeviceInfoListener(String code, String data) {
+            if (UploadCode.DEVICE_FIRMWARE_CURRENT_VERSION.getCode().equals(code)) {
+                mFirmwareCurrentVersion = data;
+
+                displayTxt(mFirmwareVersion, data);
+
+            } else if (UploadCode.DEVICE_FIRMWARE_NEW_VERSION_EMPTINESS.getCode().equals(code)) {
+                mFirmwareNewVersion = data;
+
+                displayTxt(mDataField, "NEW FIRMWARE VERSION: " + data);
+
+                Toast.makeText(getActivity().getApplicationContext(),
+                        "A new firmware data does not exists on the target device.", Toast.LENGTH_SHORT).show();
+
+            } else if (UploadCode.DEVICE_FIRMWARE_NEW_VERSION_EXISTENCE.getCode().equals(code)) {
+                mFirmwareNewVersion = data;
+
+                displayTxt(mDataField, "NEW FIRMWARE VERSION: " + data);
+
+                Toast.makeText(getActivity().getApplicationContext(),
+                        "Another new firmware data exists on the target device.", Toast.LENGTH_SHORT).show();
+
+            } else if (UploadCode.DEVICE_FIRMWARE_DATA_STATUS_NORMAL.getCode().equals(code)) {
+                displayTxt(mDataField, "FIRMWARE DATA HAS NOT BEEN VERIFIED YET");
+
+            } else if(UploadCode.DEVICE_FIRMWARE_DATA_STATUS_VALID.getCode().equals(code)) {
+                displayTxt(mDataField, "FIRMWARE DATA IS VALID");
+
+            } else if(UploadCode.DEVICE_FIRMWARE_DATA_STATUS_INVALID.getCode().equals(code)) {
+                displayTxt(mDataField, "FIRMWARE DATA IS INVALID");
+                mIsClickable = true;
+
+            } else if (UploadCode.DEVICE_FIRMWARE_UPGRADE_TYPE_NORMAL.getCode().equals(code)) {
+                displayTxt(mDataField, "NORMAL MODE TYPE: " + data);
+
+            } else if (UploadCode.DEVICE_FIRMWARE_UPGRADE_TYPE_FORCED.getCode().equals(code)) {
+                displayTxt(mDataField, "FORCED MODE TYPE: " + data);
+
+            } else if (UploadCode.DEVICE_FIRMWARE_STATUS_NORMAL.getCode().equals(code)) {
+                displayTxt(mDataField, "FIRMWARE UPDATING IS NOT OVER YET");
+
+            } else if (UploadCode.DEVICE_FIRMWARE_STATUS_SUCCESSFUL_FINISH.getCode().equals(code)) {
+                displayTxt(mDataField, "FIRMWARE UPDATING IS FINISHED SUCCESSFULLY");
+
+            } else if (UploadCode.DEVICE_FIRMWARE_STATUS_ABNORMAL_FINISH.getCode().equals(code)) {
+                displayTxt(mDataField, "FIRMWARE UPDATING IS FINISHED ABNORMALLY");
+                mIsClickable = true;
+
+            } else if (UploadCode.DEVICE_FIRMWARE_RESET.getCode().equals(code)) {
+                mIsClickable = true;
+
+            } else if (UploadCode.DEVICE_INFORMATION_MANUFACTURER_NAME.getCode().equals(code)) {
+                displayTxt(mManufacturerName, data);
+
+            } else if (UploadCode.DEVICE_INFORMATION_MODEL_NUMBER.getCode().equals(code)) {
+                displayTxt(mModelNumber, data);
+
+            } else if (UploadCode.DEVICE_INFORMATION_SERIAL_NUMBER.getCode().equals(code)) {
+                displayTxt(mSerialNumber, data);
+
+            } else if (UploadCode.DEVICE_EXTRA_DATA.getCode().equals(code)) {
+                displayTxt(mDataField, data);
+            }
+        }
+
+        @Override
+        public void onDataSequenceNumberListener(String code, int data) {
+            if (UploadCode.DEVICE_FIRMWARE_AVAILABLE_SEQUENCE_NUMBER.getCode().equals(code)) {
+                displayTxt(mDataField, "CURRENT SEQUENCE NUMBER OF TRANSMITTING FIRMWARE DATA: " + data);
+
+            } else if (UploadCode.DEVICE_FIRMWARE_DATA_LEFT_COUNT.getCode().equals(code)) {
+                displayTxt(mDataField, "LEFT DATA COUNT: " + data);
+
+            } else if (UploadCode.DEVICE_FIRMWARE_WRITABLE_SEQUENCE_NUMBER.getCode().equals(code)) {
+                displayTxt(mDataField, "" + data);
+
+            }
+        }
+    };
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        mContext = getActivity().getApplicationContext(); // BLE FOTA Library for Android에서 요구되는 앱의 context.
+        // Create BLE FOTA Library firmware downloader object & register callbacks.
+        sBflFwDownloader = new BflFwDownloader(mContext);
+        sBflFwDownloader.setOnDownloadSvcInit(mDownloadSvcInit);
+        sBflFwDownloader.setOnFirmwareInfoListener(mFirmwareInfoListener);
+        sBflFwDownloader.setOnProgressCountListener(mProgressCountListener);
+        // Create BLE FOTA Library firmware uploader object & register callbacks.
+        sBflFwUploader = new BflFwUploader(mContext);
+        sBflFwUploader.setOnUploadSvcInit(mUploadSvcInit);
+        sBflFwUploader.setOnConnectionState(mConnectionStateListener);
+        sBflFwUploader.setOnUpdateGattServiceListener(mUpdateGattServiceListener);
+        sBflFwUploader.setOnDeviceInfoListener(mDeviceInfoListener);
+    }
+
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        // 중략..
+
+        mFotaButton = (Button) view.findViewById(R.id.button);
+        mFotaButton.setOnClickListener(mBtListener);
+        // 중략..
+    }
+
+    // 중략..
+
+    /**
+     * Firmware upgrade type flag.
+     * Value 0: Normal upgrade.
+     * Value 1: Forced upgrade.
+     */
+    private OnTypeButtonSelectedListener onTypeButtonSelectedListener = new OnTypeButtonSelectedListener() {
+        @Override
+        public void onTypeSelected(int index) {
+            if (index != 0) {
+                sBflFwUploader.setFirmwareUpgradeType((byte) 1);
+            } else {
+                sBflFwUploader.setFirmwareUpgradeType((byte) 0);
+            }
+        }
+    };
+
+    /**
+     * Firmware data selection & FOTA execution.
+     */
+    private OnFileSelectedListener onFileSelectedListener = new OnFileSelectedListener() {
+        @Override
+        public void onSelected(String path, String fileName) {
+            Log.d(TAG, "length: " + fileName.length() + ", is clickable: " + mIsClickable);
+            if ((fileName.length() > 0) && (mFirmwareNewVersion != null)) {
+
+                String filePath = path + fileName;
+                String firmwareVersion = BflUtil.extractVersionName(fileName);
+
+                // Set the file path of the firmware to be upgraded.
+                sBflFwUploader.setFilePath(filePath);
+                // Set the new firmware version information.
+                sBflFwUploader.setFirmwareVersion(firmwareVersion);
+
+                if (BflUtil.checkFileSize(filePath)) {
+                    if (BflUtil.checkFileName(firmwareVersion)) {
+                        sBflFwUploader.setAutoProgressFlag(true);
+
+                        if (mFirmwareNewVersion.equals(firmwareVersion)) {
+                            AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
+                            builder.setTitle("RESUME");
+                            builder.setMessage(fileName + " exists on the target device. Do you want to resume transmission?");
+                            builder.setPositiveButton("Yes (Upgrade)", new DialogInterface.OnClickListener() {
+                                @Override
+                                public void onClick(DialogInterface dialogInterface, int i) {
+                                    sBflFwUploader.executeReadSequenceNumber(); // Check a sequence number of the file on the server.
+                                }
+                            });
+                            builder.setNegativeButton("No", new DialogInterface.OnClickListener() {
+                                @Override
+                                public void onClick(DialogInterface dialogInterface, int i) {
+                                    dialogInterface.cancel();
+                                }
+                            });
+
+                            AlertDialog dialog = builder.create();
+                            dialog.show();
+                        } else {
+                            int upgradeVersionType = BflUtil.compareVersion(mFirmwareCurrentVersion, firmwareVersion);
+
+                            if (upgradeVersionType == UpgradeVersionTypeCode.FIRMWARE_MAJOR_UPGRADE.getCode()) {
+                                Toast.makeText(getActivity().getApplication(), "Major update.", Toast.LENGTH_LONG).show();
+
+                            } else if (upgradeVersionType == UpgradeVersionTypeCode.FIRMWARE_MINOR_UPGRADE.getCode()) {
+                                Toast.makeText(getActivity().getApplicationContext(), "Minor update", Toast.LENGTH_LONG).show();
+
+                            } else if (upgradeVersionType == UpgradeVersionTypeCode.FIRMWARE_MAJOR_DOWNGRADE.getCode()) {
+                                Toast.makeText(getActivity().getApplicationContext(), "Major downgrade", Toast.LENGTH_LONG).show();
+
+                            } else if (upgradeVersionType == UpgradeVersionTypeCode.FIRMWARE_MINOR_DOWNGRADE.getCode()) {
+                                Toast.makeText(getActivity().getApplicationContext(), "Minor downgrade", Toast.LENGTH_LONG).show();
+                            }
+                            // Check upgrade type (major | minor) & transmit version information of the new firmware data.
+                            sBflFwUploader.executeWriteFirmwareNewVersion(firmwareVersion);
+
+                            Toast.makeText(getActivity().getApplicationContext(),
+                                    "Transmitting " + fileName, Toast.LENGTH_LONG).show();
+                        }
+                    } else {
+                        Toast.makeText(getActivity().getApplication(), "File name format: \"00-00-00\"", Toast.LENGTH_LONG).show();
+                    }
+                } else {
+                    Toast.makeText(getActivity().getApplicationContext(), "Maximum file size: 100KB", Toast.LENGTH_LONG).show();
+                }
+            } else {
+                Toast.makeText(getActivity().getApplication(), "Please select a file", Toast.LENGTH_LONG).show();
+            }
+        }
+    };
+
+    @Override
+    public void onActivityCreated(Bundle savedInstanceState) {
+        super.onActivityCreated(savedInstanceState);
+
+        // Connect BLE FOTA Library firmware download service.
+        sBflFwDownloader.connectDownloadSvc(mDeviceAddress);
+        // Connect BLE FOTA Library firmware upload service.
+        sBflFwUploader.connectUploadSvc(mDeviceAddress, true);
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+
+        // Register BLE FOTA Library firmware download service.
+        sBflFwDownloader.registerBflDownloadReceiver();
+        // Register BLE FOTA Library firmware upload service.
+        sBflFwUploader.registerBflUploadReceiver(mContext);
+    }
+
+    @Override
+    public void onPause() {
+        super.onPause();
+
+        try {
+            mFirmwareDownloadProgress.cancel(true);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    @Override
+    public void onDestroy() {
+        super.onDestroy();
+
+        // Unregister BLE FOTA Library firmware download service receiver.
+        sBflFwDownloader.unregisterBflDownloadReceiver();
+        // Unregister BLE FOTA Library firmware upload service receiver.
+        sBflFwUploader.unregisterBflUploadReceiver();
+        // Disconnect BLE FOTA Library firmware download service.
+        sBflFwDownloader.disconnectDownloadSvc();
+        // Disconnect BLE FOTA Library firmware upload service.
+        sBflFwUploader.disconnectUploadSvc();
+    }
+
+    // 중략..
+</code></pre>
