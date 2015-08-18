@@ -435,7 +435,7 @@ for (BflCodeList.ServiceIdxCode c : BflCodeList.ServiceIdxCode.values())
 
 #### - values
 
-|_.values |
+|values |
 |---|
 |public static BflCodeList.UpgradeVersionTypeCode[] values()|
 | _Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to iterate over the constants as follows:_ |
