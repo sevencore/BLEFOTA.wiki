@@ -38,7 +38,7 @@
 
 * ARR file is located at "app/libs" of the main project directory (e.g. Figure 6.1).
 
-![aar file location](https://lh4.googleusercontent.com/9UXOp4mUmj_0G94YOrXuem01mAG4Sx50VFLpgAtLukGOozvH7Nva7DTyhbmGOujxBOPNoK0AWx9Lm58=w1097-h847)
+![aar file location](https://lh3.googleusercontent.com/tVijSUpXt2f49Alw1k9JfhEwBwqP_ilKxDd-Kg9XG3jcbTXwcF78diWr5btD3byyBVmJbaJbkxrsD6E=w1079-h847)
 
 Figure 6.1 AAR File Location
 
