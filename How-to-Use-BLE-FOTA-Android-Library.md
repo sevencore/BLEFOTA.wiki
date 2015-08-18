@@ -140,4 +140,92 @@ Figure 7.8 Library Dependencies Check
 
 ### 7.2. Build Script
 
+To use library in build process, ***build.gradle (Module:blefotalib)*** content in Gradle Scripts has to be modified.
+
+<pre><code class="java">
+apply plugin: 'com.android.library'
+
+android {
+    compileSdkVersion 21
+    buildToolsVersion "21.1.1"
+
+    defaultConfig {
+        minSdkVersion 18
+        targetSdkVersion 21
+        versionCode 1
+        versionName "1.0"
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+dependencies {
+    compile fileTree(dir: 'libs', include: ['*.jar'])
+}
+</pre></code>
+
+* Modify ***settings.gradle*** to build library module with main project. Because android library can be built by write _apply plugin: 'com.android.library'_ in build.gradle file.
+
+<pre><code class="java">
+include ':app', ':blefotalib'
+</pre></code>
+
+* Insert _':blefotalib'_ and build the project. Then, AAR file is available from ***blefotalib/build/outputs/aar/*** directory.
+* AAR file can be used by following _6. How to Use The Library_ guide.
+
+* Modify ***build.gradle (Module:app)*** to be able to reference _blefotalib_ project by main application.
+* Build and run project to check the library imported well.
+
+<pre><code class="java">
+apply plugin: 'com.android.application'
+
+android {
+    compileSdkVersion 20
+    buildToolsVersion "21.1.1"
+    defaultConfig {
+        applicationId "kr.co.sevencore.blefota" // Sample project package
+        minSdkVersion 18
+        targetSdkVersion 20
+        versionCode 1
+        versionName "1.0"
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+    productFlavors {
+    }
+}
+
+repositories {
+    mavenCentral()
+    flatDir {
+        dirs "libs"
+    }
+}
+
+dependencies {
+    compile fileTree(dir: 'libs', include: ['*.jar'])
+    compile 'com.android.support:support-v4:21.0.3' // Another library example in sample project
+    compile project(':blefotalib')
+}
+</pre></code>
+
 ### 7.3. AAR Library
+
+* To generate AAR library file from BLE FOTA Android Library, execute ***gradlew*** by selecting terminal tab in android studio.
+* ***gradlew*** is located in the root directory of the android project.
+* Execute next commands.
+
+<pre><code class="java">
+gradlew clean
+gradlew aR
+</pre></code>
+
+* ARR file is generated in ***app project directory/build/outputs/aar/***.
