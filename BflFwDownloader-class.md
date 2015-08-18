@@ -142,6 +142,7 @@
 |BflCodeList.DownloadCode |
 
 _Code Table_
+
 |Code |Information |
 |---|---|
 |7000 | Unknown device error |
