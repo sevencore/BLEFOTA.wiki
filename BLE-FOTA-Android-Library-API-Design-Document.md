@@ -302,12 +302,12 @@ _Table 5.2 Permission List_
 |android.permission.WRITE_EXTERNAL_STORAGE |Enable to write external memory. | |
 |android.permission.WAKE_LOCK |Enable to activate processor in sleep mode. | |
 
-h3. 5.2. Bluetooth & Network Support 
+### 5.2. Bluetooth & Network Support 
 
-* "+LINK: Sample code of BLE+":http://developer.android.com/samples/BluetoothLeGatt/src/com.example.android.bluetoothlegatt/DeviceScanActivity.html
+* [Sample Code of BLE](http://developer.android.com/samples/BluetoothLeGatt/src/com.example.android.bluetoothlegatt/DeviceScanActivity.html "Google Development Sample Project")
 
 <pre><code class="java">
-    // 중략..
+    // ellipsis..
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -378,13 +378,13 @@ h3. 5.2. Bluetooth & Network Support
         return wifiManager.isWifiEnabled();
     }
 
-    // 중략.. 
+    // ellipsis.. 
 </code></pre>
 
-h3. 5.3. BLE Device Scanning
+### 5.3. BLE Device Scanning
 
 <pre><code class="java">
-    // 중략..
+    // ellipsis..
 
     private static BflDeviceScanner sBflDeviceScanner;
 
@@ -448,7 +448,7 @@ h3. 5.3. BLE Device Scanning
         sBflDeviceScanner.connectScanSvc();
     }
 
-    // 중략..
+    // ellipsis..
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
@@ -499,20 +499,20 @@ h3. 5.3. BLE Device Scanning
         sBflDeviceScanner.disconnectScanSvc();
     }
 
-    // 중략..
+    // ellipsis..
 </code></pre>
 
-h3. 5.4. Firmware Download to The Smart Device & Firmware Upload to The BLE Device
+### 5.4. Firmware Download to The Smart Device & Firmware Upload to The BLE Device
 
-* Firmware Download 및 Upload를 하기 위한 BLE FOTA Library for Android의 주요 API는 다음과 같이 사용된다.
+* BLE FOTA Library for Android main API to do firmware Download & Upload.
 
 <pre><code class="java">
-    // 중략..
+    // ellipsis..
 
     private static BflFwUploader sBflFwUploader;
     private static BflFwDownloader sBflFwDownloader;
 
-    // 중략..
+    // ellipsis..
 
     /**
      * Firmware download service initialization result callback.
@@ -551,7 +551,7 @@ h3. 5.4. Firmware Download to The Smart Device & Firmware Upload to The BLE Devi
         public void onProgressCountListener(String state, int size) {
             if (DownloadCode.FIRMWARE_DOWNLOAD_PROCESS_STARTING_DOWNLOAD.getCode().equals(state)) {
                 mFirmwareSize = size;
-                mProgressFlag = true; // 다운로드 상태를 나타내기 위한 progress bar의 활성화를 위한 boolean type 플래그.
+                mProgressFlag = true; // boolean type flag for progress bar activation to notify download status.
                 Log.i(TAG, "Firmware data download started from the server. " +
                         "Firmware data size: " + size);
 
@@ -589,11 +589,11 @@ h3. 5.4. Firmware Download to The Smart Device & Firmware Upload to The BLE Devi
     BflFwUploader.OnConnectionState mConnectionStateListener = new BflFwUploader.OnConnectionState() {
         @Override
         public void onConnectionState(boolean state) {
-            mConnected = state; // BLE connection 상태를 업데이트 하기 위한 boolean type 플래그.
+            mConnected = state; // boolean type flag for BLE connection state update.
 
             if (state) {
                 updateConnectionState(R.string.connected);
-                getActivity().invalidateOptionsMenu(); // BLE connection 및 생성 및 소멸을 위한 버튼 상태의 업데이트.
+                getActivity().invalidateOptionsMenu(); // Button state update for BLE connection creation and close.
 
                 // Firmware file selection is activated, when connection is created.
                 if (mFotaButton != null) {
@@ -603,8 +603,8 @@ h3. 5.4. Firmware Download to The Smart Device & Firmware Upload to The BLE Devi
                 updateConnectionState(R.string.disconnected);
                 getActivity().invalidateOptionsMenu();
 
-                clearDataField(); // BLE connection의 소멸에 따라 출력되던 정보를 clear 함.
-                mIsClickable = true; // FOTA 수행을 위한 button의 double click 및 FOTA 수행 중 클릭 오류를 방지하기 위한 boolean type 플래그.
+                clearDataField(); // Clear display information by extinction of BLE connection.
+                mIsClickable = true; // boolean type flag to prevent double click of FOTA execution button & click in doing FOTA.
 
                 if (mFotaButton != null) {
                     mFotaButton.setEnabled(false);
@@ -712,7 +712,7 @@ h3. 5.4. Firmware Download to The Smart Device & Firmware Upload to The BLE Devi
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        mContext = getActivity().getApplicationContext(); // BLE FOTA Library for Android에서 요구되는 앱의 context.
+        mContext = getActivity().getApplicationContext(); 
         // Create BLE FOTA Library firmware downloader object & register callbacks.
         sBflFwDownloader = new BflFwDownloader(mContext);
         sBflFwDownloader.setOnDownloadSvcInit(mDownloadSvcInit);
@@ -728,14 +728,14 @@ h3. 5.4. Firmware Download to The Smart Device & Firmware Upload to The BLE Devi
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-        // 중략..
+        // ellipsis..
 
         mFotaButton = (Button) view.findViewById(R.id.button);
         mFotaButton.setOnClickListener(mBtListener);
-        // 중략..
+        // ellipsis..
     }
 
-    // 중략..
+    // ellipsis..
 
     /**
      * Firmware upgrade type flag.
@@ -871,5 +871,5 @@ h3. 5.4. Firmware Download to The Smart Device & Firmware Upload to The BLE Devi
         sBflFwUploader.disconnectUploadSvc();
     }
 
-    // 중략..
+    // ellipsis..
 </code></pre>
