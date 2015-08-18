@@ -42,157 +42,177 @@
 |android.widget.SimpleExpandableListAdapter |updateGattServicesAdapter(java.util.ArrayList<java.util.HashMap<java.lang.String,java.lang.String>> gattServiceData, java.util.ArrayList<java.util.ArrayList<java.util.HashMap<java.lang.String,java.lang.String>>> gattCharacteristicData)|
 Update GATT service adapter. ||
 
-h2. Method Detail
+## Method Detail
 
-h3. - checkSequence
+### - checkSequence
 
-|_.checkSequence |
-|private boolean checkSequence(java.lang.String filePath, int sequenceNumber)
-_Check more data is needed to be transmitted to the target device._
-*Parameters* :
-filePath - is the location that firmware data stored.
-sequenceNumber - is amount of data going to be transmitted.
-*Returns* :
-true: More data is needed to be transmitted. false: Firmware data transmission finished. |
+|checkSequence |
+|---|
+|private boolean checkSequence(java.lang.String filePath, int sequenceNumber)|
+| _Check more data is needed to be transmitted to the target device._ |
+|*Parameters* :|
+|filePath - is the location that firmware data stored.|
+|sequenceNumber - is amount of data going to be transmitted.|
+|*Returns* :|
+|true: More data is needed to be transmitted. false: Firmware data transmission finished. |
 
-h3. - close
+### - close
 
-|_.close |
-|public void close()
-_After closing connection by disconnect method, system resources have to be released properly by close method._ |
+|close |
+|---|
+|public void close()|
+| _After closing connection by disconnect method, system resources have to be released properly by close method._ |
 
-h3. - connect
+### - connect
 
-|_.connect |
-|public void connect(java.lang.String address)
-_Create connection with the BLE device._
-*Parameters* :
-address - of the BLE device is used for creating connection. |
+|connect |
+|---|
+|public void connect(java.lang.String address) |
+| _Create connection with the BLE device._ |
+|*Parameters* :|
+|address - of the BLE device is used for creating connection. |
 
-h3. - connectUploadSvc
+### - connectUploadSvc
 
-|_.connectUploadSvc |
-|public void connectUploadSvc(java.lang.String address, boolean initAutoProgress)
-_BLE FOTA firmware upload service connection. Create service connection._
-*Parameters* :
-address - is the device MAC address.
-initAutoProgress - is auto progress setting for initial value.
-*See Also* :
-BflFwUploadService |
+|connectUploadSvc |
+|---|
+|public void connectUploadSvc(java.lang.String address, boolean initAutoProgress)|
+| _BLE FOTA firmware upload service connection. Create service connection._ |
+|*Parameters* :|
+|address - is the device MAC address.|
+|initAutoProgress - is auto progress setting for initial value.|
+|*See Also* :|
+|BflFwUploadService |
 
-h3. - disconnect
+### - disconnect
 
-|_.disconnect |
-|public void disconnect()
-_Close connection with the BLE device._ |
+|disconnect |
+|---|
+|public void disconnect()|
+| _Close connection with the BLE device._ |
 
-h3. - disconnectUploadSvc
+### - disconnectUploadSvc
 
-|_.disconnectUploadSvc |
-|public void disconnectUploadSvc()
-_BLE FOTA firmware upload service disconnection._
-*See Also* :
-BflDeviceScanService, BflUtil |
+|disconnectUploadSvc |
+|---|
+|public void disconnectUploadSvc()|
+| _BLE FOTA firmware upload service disconnection._ |
+|*See Also* :|
+|BflDeviceScanService, BflUtil |
 
-h3. - executeFirmwareUpgrade
+### - executeFirmwareUpgrade
 
-|_.executeFirmwareUpgrade |
-|public void executeFirmwareUpgrade(java.lang.String filePath, int sequenceNumber)
-_18FF FOTA service. 2AF2 Firmware data characteristic. WRITE property function of FOTA profile._
-*Parameters* :
-filePath - is the location of the new firmware data in the smart device.
-sequenceNumber - is the start location information of the firmware data which is going to be transmitted. |
+|executeFirmwareUpgrade |
+|---|
+|public void executeFirmwareUpgrade(java.lang.String filePath, int sequenceNumber)|
+| _18FF FOTA service. 2AF2 Firmware data characteristic. WRITE property function of FOTA profile._ |
+|*Parameters* :|
+|filePath - is the location of the new firmware data in the smart device.|
+|sequenceNumber - is the start location information of the firmware data which is going to be transmitted. |
 
-h3. - executeProperty
+### - executeProperty
 
-|_.executeProperty |
-|public boolean executeProperty(int serviceIdx, int characteristicIdx)
-_Execute the specific BLE property._
-*Parameters* :
-serviceIdx - is index of services in adapter.
-characteristicIdx - is index of characteristics in adapter.
-*Returns* :
-false: sAutoProgressFlag is disabled or BluetoothGattCharacteristic is null. |
+|executeProperty |
+|---|
+|public boolean executeProperty(int serviceIdx, int characteristicIdx)|
+| _Execute the specific BLE property._ |
+|*Parameters* :|
+|serviceIdx - is index of services in adapter.|
+|characteristicIdx - is index of characteristics in adapter.|
+|*Returns* :|
+|false: sAutoProgressFlag is disabled or BluetoothGattCharacteristic is null. |
 
-h3. - executeReadFirmwareCurrentVersion
+### - executeReadFirmwareCurrentVersion
 
-|_.executeReadFirmwareCurrentVersion |
-|public void executeReadFirmwareCurrentVersion()
-_18FF FOTA service. 2AF0 Firmware version characteristic. READ property function of FOTA profile._ |
+|executeReadFirmwareCurrentVersion |
+|---|
+|public void executeReadFirmwareCurrentVersion()|
+| _18FF FOTA service. 2AF0 Firmware version characteristic. READ property function of FOTA profile._ |
 
-h3. - executeReadFirmwareDataCheck
+### - executeReadFirmwareDataCheck
 
-|_.executeReadFirmwareDataCheck |
-|public void executeReadFirmwareDataCheck()
-_18FF FOTA service. 2AF6 Firmware data check characteristic. READ or NOTIFY property of FOTA profile._ |
+|executeReadFirmwareDataCheck |
+|---|
+|public void executeReadFirmwareDataCheck()|
+| _18FF FOTA service. 2AF6 Firmware data check characteristic. READ or NOTIFY property of FOTA profile._ |
 
-h3. - executeReadFirmwareNewVersion
+### - executeReadFirmwareNewVersion
 
-|_.executeReadFirmwareNewVersion |
-|public void executeReadFirmwareNewVersion()
-_18FF FOTA service. 2AF1 Firmware new version characteristic READ (or WRITE) property function of FOTA profile._ |
+|executeReadFirmwareNewVersion |
+|---|
+|public void executeReadFirmwareNewVersion()|
+| _18FF FOTA service. 2AF1 Firmware new version characteristic READ (or WRITE) property function of FOTA profile._  |
 
-h3. - executeReadFirmwareStatus
+### - executeReadFirmwareStatus
 
-|_.executeReadFirmwareStatus |
-|public void executeReadFirmwareStatus()
-_18FF FOTA service. 2AF7 Firmware status characteristic. READ or WRITE property function of FOTA profile._ |
+|executeReadFirmwareStatus |
+|---|
+|public void executeReadFirmwareStatus()|
+| _18FF FOTA service. 2AF7 Firmware status characteristic. READ or WRITE property function of FOTA profile._ |
 
-h3. - executeReadManufacturerName
+### - executeReadManufacturerName
 
-|_.executeReadManufacturerName |
-|public void executeReadManufacturerName()
-_180A Device information which is included service. 2A29 Manufacturer name characteristic. READ property function of FOTA profile._ |
+|executeReadManufacturerName |
+|---|
+|public void executeReadManufacturerName()|
+| _180A Device information which is included service. 2A29 Manufacturer name characteristic. READ property function of FOTA profile._ |
 
-h3. - executeReadModelNumber
+### - executeReadModelNumber
 
-|_.executeReadModelNumber |
-|public void executeReadModelNumber()
-_180A Device information which is included service. 2A24 Model number characteristic. READ property function of FOTA profile._ |
+|executeReadModelNumber |
+|---|
+|public void executeReadModelNumber()|
+| _180A Device information which is included service. 2A24 Model number characteristic. READ property function of FOTA profile._ |
 
-h3. - executeReadSequenceNumber
+### - executeReadSequenceNumber
 
-|_.executeReadSequenceNumber |
-|public void executeReadSequenceNumber()
-_18FF FOTA service. 2AF3 Sequence number characteristic. READ property function of FOTA profile._ |
+|executeReadSequenceNumber |
+|---|
+|public void executeReadSequenceNumber()|
+| _18FF FOTA service. 2AF3 Sequence number characteristic. READ property function of FOTA profile._ |
 
-h3. - executeReadSerialNumber
+### - executeReadSerialNumber
 
-|_.executeReadSerialNumber |
-|public void executeReadSerialNumber()
-_180A Device information which is included service. 2A25 Serial number characteristic. READ property function of FOTA profile._ |
+|executeReadSerialNumber |
+|---|
+|public void executeReadSerialNumber()|
+| _180A Device information which is included service. 2A25 Serial number characteristic. READ property function of FOTA profile._ |
 
-h3. - executeWriteChecksumData
+### - executeWriteChecksumData
 
-|_.executeWriteChecksumData |
-|public void executeWriteChecksumData(java.lang.String filePath)
-_18FF FOTA service. 2AF4 Checksum data characteristic. WRITE property function of FOTA profile._
-*Parameters* :
-filePath - is the location of the checksum data which is generated from firmware data. |
+|executeWriteChecksumData |
+|---|
+|public void executeWriteChecksumData(java.lang.String filePath)|
+| _18FF FOTA service. 2AF4 Checksum data characteristic. WRITE property function of FOTA profile._ |
+|*Parameters* :|
+|filePath - is the location of the checksum data which is generated from firmware data. |
 
-h3. - executeWriteFirmwareNewVersion
+### - executeWriteFirmwareNewVersion
 
-|_.executeWriteFirmwareNewVersion |
-|public void executeWriteFirmwareNewVersion(java.lang.String firmwareVersion)
-_18FF FOTA service. 2AF1 Firmware new version characteristic. (READ or) WRITE property function of FOTA profile._
-*Parameters* :
-firmwareVersion - is new version information of firmware data which is going to be updated. |
+|executeWriteFirmwareNewVersion |
+|---|
+|public void executeWriteFirmwareNewVersion(java.lang.String firmwareVersion)|
+| _18FF FOTA service. 2AF1 Firmware new version characteristic. (READ or) WRITE property function of FOTA profile._ |
+|*Parameters* :|
+|firmwareVersion - is new version information of firmware data which is going to be updated. |
 
-h3. - executeWriteFirmwareUpgradeType
+### - executeWriteFirmwareUpgradeType
 
-|_.executeWriteFirmwareUpgradeType |
-|public void executeWriteFirmwareUpgradeType(byte typeFlag)
-_18FF FOTA service. 2AF6 Firmware upgrade type characteristic. WRITE property function of FOTA profile._
-*Parameters* :
-typeFlag - is normal or forced upgrade type. |
+|executeWriteFirmwareUpgradeType |
+|---|
+|public void executeWriteFirmwareUpgradeType(byte typeFlag)|
+| _18FF FOTA service. 2AF6 Firmware upgrade type characteristic. WRITE property function of FOTA profile._ |
+|*Parameters* :|
+|typeFlag - is normal or forced upgrade type. |
 
-h3. - executeWriteReset
+### - executeWriteReset
 
-|_.executeWriteReset |
-|public void executeWriteReset(byte resetFlag)
-_18FF FOTA service. 2AF8 Reset characteristic. WRITE property function of FOTA profile._
-*Parameters* :
-resetFlag - is reset command flag. |
+|executeWriteReset |
+|---|
+|public void executeWriteReset(byte resetFlag)|
+| _18FF FOTA service. 2AF8 Reset characteristic. WRITE property function of FOTA profile._ |
+|*Parameters* :|
+|resetFlag - is reset command flag. |
 
 ### - getFilePath
 
