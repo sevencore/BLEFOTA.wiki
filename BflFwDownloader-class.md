@@ -55,6 +55,7 @@
 ### - registerBflDownloadReceiver
 
 |registerBflDownloadReceiver |
+|---|
 |public void registerBflDownloadReceiver()|
 | _Register broadcast receiver._ |
 |*See Also* :|
