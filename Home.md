@@ -27,5 +27,3 @@
 * [BLE FOTA Android Library API Document] (https://github.com/sevencore/BLEFOTA/wiki/BLE-FOTA-Android-Library-API-Design-Document "BLE FOTA Android Library API Document")
 * [BLE FOTA Android Library Software Structure] (https://github.com/sevencore/BLEFOTA/wiki/BLE-FOTA-Android-Library-Software-Structure "BLE FOTA Android Library Software Structure")
 
-### 3.4. BLE FOTA Solution
-
