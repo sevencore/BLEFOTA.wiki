@@ -204,6 +204,7 @@ _Table 4.13 Enum: UploadCode_
 - Code information to send firmware data to the BLE device.
 
 |Code Name |Description |Code |
+|---|---|---|
 |DEVICE_FIRMWARE_CURRENT_VERSION |Current firmware version information. |"3000" |
 |DEVICE_FIRMWARE_NEW_VERSION |New firmware version information. |"3010" |
 |DEVICE_FIRMWARE_NEW_VERSION_EMPTINESS |New firmware data is not exist on the BLE device. |"3011" |
