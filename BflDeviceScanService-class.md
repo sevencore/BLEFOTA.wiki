@@ -94,8 +94,7 @@
 |onUnbind |
 |---|
 |public boolean onUnbind(android.content.Intent intent)|
-| _Description copied from class: android.app.Service |
-|Called when all clients have disconnected from a particular interface published by the service. The default implementation does nothing and returns false._ |
+| _Description copied from class: android.app.Service Called when all clients have disconnected from a particular interface published by the service. The default implementation does nothing and returns false._ |
 |*Overrides* :|
 |onUnbind in class android.app.Service|
 |*Parameters* :|
