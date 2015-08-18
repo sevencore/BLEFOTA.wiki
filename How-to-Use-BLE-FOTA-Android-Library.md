@@ -91,17 +91,52 @@ dependencies {
 
 ![select_import_module](https://lh5.googleusercontent.com/boEYxhwSBg8kpWOa9i2mdC1Fo38nq78ehH9ZQnbyxve5XNOY6-GRG9iKZUfaeAgTPstENKqoC6F4vO8=w1834-h875)
 
+Figure 7.1 Import Module Selection
+
+* To import library project, BLE FOTA Library project directory is located in the root directory of the main application project.
+* (Figure 7.1) shows how to import module by selecting File - New - Import Module on the menu tab of android studio.
+
 ![import_dialog](https://lh3.googleusercontent.com/XVmAjEqML4m0gxkdQLhhFxTch9-BEdU7XFzPv3Remr9iGzD0gYwjFVl8e3FFNunOq90C04m9zjWkWxk=w1097-h567-rw)
+
+Figure 7.2 New Module Dialog Box
+
+* Type the directory path of **BLE FOTA Android Library** project and module name(Figure 7.2).
 
 ![android_studio_browser](https://lh3.googleusercontent.com/E7v2F-PUKXbWiZgmTeyIeQ8EPH1UzesrHOatwzys6bjF4dDYAv8TMH88Oax0_gNZKrcxmDT476y5E1Q=w889-h847)
 
+Figure 7.3 Android studio project explorer
+
+* _blefotalib_ is shown on the project explorer of android studio(Figure 7.3).
+
 ![open_module_setting](https://lh3.googleusercontent.com/95tiJGgwOFQoCDSRez2gK9Kzpkfzv4UN6aOgnFZY-XqusknoGTNxuws6b0YHBOJLO5VZPcWEDdFmHAI=w889-h847)
+
+Figure 7.4 Open Module Settings Selection
+
+* Selet _Open Module Settings_ by mouse right click of main application directory _app_ on the project explorer of android studio(Figure 7.4).
 
 ![project_structure](https://lh6.googleusercontent.com/7umn5ajkc3qo0iWh_76kvvQebBT3IclfyXuQsDKuXAJJolMujzkvEFlUaIpUZY7X4BZyKq7eJwwarzA=w889-h847-rw)
 
+Figure 7.5 Project Structure Dialog Box
+
+* Select _Modules_ at the left side of Project Structure dialog box and click _Dpendencies_ tab at the right side(Figure 7.5).
+
 ![Choose_Module](https://lh5.googleusercontent.com/SeB09RuX5JsbMjrLtQEYtC8HksF1-RyCHL8VL2YRyADvatbNbxXL9Ex8x9cgUXlEbMhRas1YqOr8Tv8=w889-h847-rw)
 
+Figure 7.6 Module Dependency Selection
+
+* Select + button at the right side to select _Module dependency_ (Figure 7.6).
+
+![choose_module](https://lh4.googleusercontent.com/awnntRbT8LK4LGsQ90ygG62jGNwSEsgtb5AH8uDwJ33RtBDfgTYyDgl1q5HW8BNVLgTPyQL7ZZWngNc=w920-h847)
+
+Figure 7.7 Choose Modules Dialog Box
+
+* Select _blefotalib_ in the Choose Modules dialog box(Figure 7.7).
+
 ![lib_dependencies](https://lh3.googleusercontent.com/8nEHh7sf7AfBZzbFs0HCV_6KM0FF6YyOEYlUBOovD3ABacP3Xvp3w1mcfk1dbQE2naSt_md-iWgGkSc=w889-h847-rw)
+
+Figure 7.8 Library Dependencies Check
+
+* _blefotalib_ is included in dependencies tab of the Project Structure dialog box(Figure 7.8).
 
 ### 7.2. Build Script
 
