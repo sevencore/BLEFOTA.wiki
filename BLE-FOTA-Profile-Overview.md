@@ -21,7 +21,7 @@ BLE FOTA (Firmware Upgrade) profile requires Generic Attribute Profile(GATT).
 
 ### 3.1. Each State Overview
 
-![state machine](https://lh6.googleusercontent.com/6yPdr64aGXn2zWbLx2li-y7PQoovubkaR-x6nCZSXHVaEqFLiTwsMGPf0ZqxtKPRXlbIxHXjoQg13Eo=w1301-h847-rw)
+![state machine](http://i.imgur.com/Cvsnp3T.png)
 
 Figure 3.1. State Machine
 
@@ -29,7 +29,7 @@ Figure 3.1. State Machine
 
 ### 3.2. Flow Chart
 
-![Flow Chart on The Side of BLE Client](https://lh3.googleusercontent.com/nTx2jVcnMUjYk7LVzPF1DHW0h0AmhHLgtyK3xxKUwte6aTehZURJUltlHDJhOMgZ3elX423tgAdCAEc=w1301-h847)
+![Flow Chart on The Side of BLE Client](http://i.imgur.com/Qx1eYDK.png)
 
 Figure 3.2. Flow Chart on The Side of BLE Client
 
@@ -37,7 +37,7 @@ Figure 3.2. Flow Chart on The Side of BLE Client
 
 ### 3.3. Overview of Services and Characteristics
 
-![Overview of BLE FOTA Services And Characteristics](https://lh5.googleusercontent.com/-QL_1pnkiRuA5bpFG8WSRUkqK8ll0OwgLPuqu8OYLJTMWJq4D5QTq8eiiO0P4P5Dl6AEcUrJL2e2Slo=w1301-h847-rw)
+![Overview of BLE FOTA Services And Characteristics](http://i.imgur.com/Vh9NizU.png)
 
 Figure 3.3. Overview of BLE FOTA (Firmware Upgrade) Services And Characteristics
 
