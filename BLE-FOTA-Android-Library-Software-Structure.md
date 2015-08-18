@@ -25,7 +25,7 @@ BLE FOTA Android Library is composed of BLE scan service, firmware data download
 
 ## 4. Architecture
 
-![BLE FOTA Android Library Architecture Overview](https://lh3.googleusercontent.com/ffa_FDc-UiSqqWEoACB-CTYnUpjPZLhrbSy0urvc9KpGWKvL1pgaLCMCI-ArnwHp9e7Sy33VtSqBuTE=w1079-h847-rw "BLE FOTA Android Library Architecture Overview")
+![BLE FOTA Android Library Architecture Overview](http://i.imgur.com/su6RBrR.png "BLE FOTA Android Library Architecture Overview")
 
 Figure 4.1 BLE FOTA Android Library Architecture Overview
 
@@ -47,7 +47,7 @@ Each component is implemented as a independent android service.
 
 ## 5. Scenario
 
-![BLE FOTA Android Library Scenario Sequence](https://lh6.googleusercontent.com/-I-JLG_4wLI4AbxwuGcP-yBzvFVq-vqA1YwR1pk8-NA33oh6_8-eEDBZ_AT6A7qeqEE3K9HDs1EZTyU=w1079-h847-rw "BLE FOTA Android Library Scenario Sequence")
+![BLE FOTA Android Library Scenario Sequence](http://i.imgur.com/wfkiIsD.png "BLE FOTA Android Library Scenario Sequence")
 
 Figure 5.1 BLE FOTA Android Library Scenario Sequence
 
