@@ -133,88 +133,106 @@ _Table 4.6 Enum: CharacteristicFotaIdxCode_
 
 _Table 4.7 Enum: DownloadCode_
 
-- Firmware Managing Server로부터 firmware data를 전송받기 위하여 사용되는 code 정보.
+- Code information to receive firmware date from Firmware Managing Server.
 
 |Code Name |Description |Code |
 |---|---|---|
-|SERVER_CONN_ERROR_UNKNOWN_DEVICE |BLE 장치가 서버에 등록되어 있지 않은 알려지지 않은 장치임. |"7000" |
-|SERVER_CONN_PROCESS_PRODUCT_INFO |BLE 장치의 이름 정보. |"7100" |
-|SERVER_CONN_PROCESS_CHECKING_VERSION |서버로 BLE 장치 정보 요청 |"7101" |
-|SERVER_CONN_PROCESS_GETTING_VERSION_NAME |서버로부터 전송 받은 버전 정보로 파일 생성에 사용됨. |"7102" |
-|SERVER_CONN_PROCESS_URL_INFO |서버로부터 firmware data를 다운로드하기 위한 정보. |"7103" |
-|SERVER_CONN_PROCESS_GETTING_FIRMWARE |서버로부터 firmware 다운로드 시작 요청. |"7104" |
-|FIRMWARE_DOWNLOAD_PROCESS_STARTING_DOWNLOAD |Firmware의 다운로드가 시작되었음. |"7200" |
-|FIRMWARE_DOWNLOAD_PROGRESSING |Firmware 다운로드가 진행 중임. |"7201" |
-|FIRMWARE_DOWNLOAD_ERROR_INVALIDATE_DATA |서버로부터 전송 받은 펌웨어 데이터의 정합성이 유효하지 않음. |"7202" |
-|FIRMWARE_DOWNLOAD_PROGRESS_FINISHING_DOWNLOAD |Firmware의 다운로드가 완료됨. |"7203" |
+|SERVER_CONN_ERROR_UNKNOWN_DEVICE |BLE device is not registered on the server. |"7000" |
+|SERVER_CONN_PROCESS_PRODUCT_INFO |BLE device name information. |"7100" |
+|SERVER_CONN_PROCESS_CHECKING_VERSION |BLE device information request to server. |"7101" |
+|SERVER_CONN_PROCESS_GETTING_VERSION_NAME |Generate File by version information from the server. |"7102" |
+|SERVER_CONN_PROCESS_URL_INFO | The information for firmware data download from the server. |"7103" |
+|SERVER_CONN_PROCESS_GETTING_FIRMWARE |Firmware download start request. |"7104" |
+|FIRMWARE_DOWNLOAD_PROCESS_STARTING_DOWNLOAD |Firmware download is just started. |"7200" |
+|FIRMWARE_DOWNLOAD_PROGRESSING |Firmware download in progress state. |"7201" |
+|FIRMWARE_DOWNLOAD_ERROR_INVALIDATE_DATA |Firmware data from the server integrity is invalid. |"7202" |
+|FIRMWARE_DOWNLOAD_PROGRESS_FINISHING_DOWNLOAD |Firmware download is finished. |"7203" |
 
 _Table 4.8 Enum: FirmwareDataCheckCode_
-- Firmware data의 정합성 상태 정보.
-|_.Code Name |_.Description |_.Code |
-|FIRMWARE_DATA_CHECK_NORMAL |기본 상태. |"0" |
-|FIRMWARE_DATA_CHECK_VALIDATE |Firmware의 정합성 상태가 유효함. |"1" |
-|FIRMWARE_DATA_CHECK_INVALIDATE |Firmware의 정합성 상태가 유효하지 않음. |"2" |
+
+- Firmware data integrity information.
+
+|Code Name |Description |Code |
+|---|---|---|
+|FIRMWARE_DATA_CHECK_NORMAL |Normal State. |"0" |
+|FIRMWARE_DATA_CHECK_VALIDATE |Firmware data is valid. |"1" |
+|FIRMWARE_DATA_CHECK_INVALIDATE |Firmware data is invalid. |"2" |
 
 _Table 4.9 Enum: FirmwareStatusCode_
-- Firmware update(upgrade)에 따른 상태 정보.
-|_.Code Name |_.Description |_.Code |
-|FIRMWARE_STATUS_NORMAL |기본 상태. |"0" |
-|FIRMWARE_STATUS_SUCCESSFUL |Update가 성공적으로 수행되어 firmware 상태가 정상임. |"1" |
-|FIRMWARE_STATUS_ABNORMAL_FINISH |Update가 비정상적으로 완료되었음. |"2" | 
+
+- Firmware update(upgrade) state information.
+
+|Code Name |Description |Code |
+|---|---|---|
+|FIRMWARE_STATUS_NORMAL |Normal State. |"0" |
+|FIRMWARE_STATUS_SUCCESSFUL |Firmware update is finished successfully and firmware state is normal. |"1" |
+|FIRMWARE_STATUS_ABNORMAL_FINISH |Firmware update is finished unsuccessfully. |"2" | 
 
 _Table 4.10 Enum: FirmwareVersionStatusCode_ 
-- Firmware 버전의 상태 분류 정보.
-|_.Code Name |_.Description |_.Code |
-|FIRMWARE_VERSION_UP_TO_DATE |최신 버전 상태. |0 |
-|FIRMWARE_VERSION_DOWNGRADE |Firmware의 버전 낮춤. |1 |
-|FIRMWARE_VERSION_UPGRADE |Firmware의 버전 올림. |2 |
+
+- Firmware version status classification information.
+
+|Code Name |Description |Code |
+|---|---|---|
+|FIRMWARE_VERSION_UP_TO_DATE |Up to date. |0 |
+|FIRMWARE_VERSION_DOWNGRADE |Firmware downgrade. |1 |
+|FIRMWARE_VERSION_UPGRADE |Firmware upgrade. |2 |
 
 _Table 4.11 Enum: ServiceIdxCode_
-- 검색된 장치의 정보를 adapter로 관리하기 위한 indexing 정보.
-|_.Code Name |_.Description |_.Code |
-|SERVICE_FIRMWARE_UPGRADE |BLE FOTA profile의 BLE FOTA service에 해당하는 index 값. |2 |
-|SERVICE_DEVICE_INFO |BLE FOTA profile의 device information included service에 해당하는 index 값. |3 |
+
+- Indexing information to manage scanned device information by adapter.
+
+|Code Name |Description |Code |
+|---|---|---|
+|SERVICE_FIRMWARE_UPGRADE |BLE FOTA service index value of BLE FOTA profile. |2 |
+|SERVICE_DEVICE_INFO |Device information included service index value of BLE FOTA profile. |3 |
 
 _Table 4.12 Enum: UpgradeVersionTypeCode_
-- Firmware의 update(upgrade) 유형 구분 정보.
-|_.Code Name |_.Description |_.Code |
-|FIRMWARE_MAJOR_UPGRADE |Major 버전의 update. |0 |
-|FIRMWARE_MINOR_UPGRADE |Minor 버전의 update. |1 |
-|FIRMWARE_MAJOR_DOWNGRADE |Major 버전의 버전 하향 조정. |2 |
-|FIRMWARE_MINOR_DOWNGRADE |Minor 버전의 버전 하향 조정. |3 |
-|FIRMWARE_UP_TO_DATE |최신 버전의 firmware임. |4 |
+
+- Firmware update(upgrade) type classification information.
+
+|Code Name |Description |Code |
+|---|---|---|
+|FIRMWARE_MAJOR_UPGRADE |Major version upgrade. |0 |
+|FIRMWARE_MINOR_UPGRADE |Minor version upgrade. |1 |
+|FIRMWARE_MAJOR_DOWNGRADE |Major version downgrade. |2 |
+|FIRMWARE_MINOR_DOWNGRADE |Minor version downgrade. |3 |
+|FIRMWARE_UP_TO_DATE |Up to date. |4 |
 
 _Table 4.13 Enum: UploadCode_
-- BLE 장치로 firmware data를 전송하기 위하여 사용되는 code 정보.
-|_.Code Name |_.Description |_.Code |
-|DEVICE_FIRMWARE_CURRENT_VERSION |Firmware의 현재 버전 정보. |"3000" |
-|DEVICE_FIRMWARE_NEW_VERSION |Firmware의 새 버전 정보. |"3010" |
-|DEVICE_FIRMWARE_NEW_VERSION_EMPTINESS |BLE 장치에 새 버전의 firmware data 존재하지 않음. |"3011" |
-|DEVICE_FIRMWARE_NEW_VERSION_EXISTENCE |BLE 장치에 새 버전의 firmware data 존재함. |"3012" |
-|DEVICE_FIRMWARE_SEQUENCE_NUMBER |BLE 장치로 전송될 firmware data의 분할에 따른 순차 번호. |"3020" |
-|DEVICE_FIRMWARE_AVAILABLE_SEQUENCE_NUMBER |BLE 장치 상에 존재하는 새 버전의 firmware data의 전송량에 따른 순차 번호. |"3021" |
-|DEVICE_FIRMWARE_DATA_LEFT_COUNT |BLE 장치로 전송될 남은 firmware data에 따른 count 번호. |"3022" |
-|DEVICE_FIRMWARE_WRITABLE_SEQUENCE_NUMBER |BLE 장치에 전송될 firmware data의 순차 번호를 write 수행. |"3023" |
-|DEVICE_FIRMWARE_DATA_STATUS |Firmware data 전송에 따른 상태 정보. |"3030" |
-|DEVICE_FIRMWARE_DATA_STATUS_NORMAL |Firmware data의 상태가 기본 상태임. |"3031" |
-|DEVICE_FIRMWARE_DATA_STATUS_VALID |Firmware data의 상태가 정상임. |"3032" |
-|DEVICE_FIRMWARE_DATA_STATUS_INVALID |Firmware data의 상태가 비정상임. |"3033" |
-|DEVICE_FIRMWARE_UPGRADE_TYPE |Firmware의 upgrade(update) 유형 정보. |"3040" |
-|DEVICE_FIRMWARE_UPGRADE_TYPE_NORMAL |일반 유형의 firmware upgrade type 적용. |"3041" |
-|DEVICE_FIRMWARE_UPGRADE_TYPE_FORCED |강제 유형의 firmware upgrade type 적용. |"3042" |
-|DEVICE_FIRMWARE_STATUS |Firmware upgrade(update)에 따른 상태 정보. |"3050" |
-|DEVICE_FIRMWARE_STATUS_NORMAL |Firmware upgrade(update)의 상태가 기본 상태임. |"3051" |
-|DEVICE_FIRMWARE_STATUS_SUCCESSFUL_FINISH |Firmware upgrade(update)가 정상 완료되었음. |"3052" |
-|DEVICE_FIRMWARE_STATUS_ABNORMAL_FINISH |Firmware upgrade(update)가 비정상 종료되었음. |"3053" |
-|DEVICE_FIRMWARE_RESET |BLE 장치를 재부팅 수행함. |"3060" |
-|DEVICE_INFORMATION_MANUFACTURER_NAME |BLE 장치의 제조사 정보. |"3100" |
-|DEVICE_INFORMATION_MODEL_NUMBER |BLE 장치의 모델 번호. |"3101" |
-|DEVICE_INFORMATION_SERIAL_NUMBER |BLE 장치의 일련 번호. |"3102" |
-|DEVICE_EXTRA_DATA |기타 data. |"3200" |
 
-h3. 4.4. BLE FOTA Attributes
+- Code information to send firmware data to the BLE device.
 
-|_.UUID |_.Attr. Name |_.Property |_.Note |
+|Code Name |Description |Code |
+|DEVICE_FIRMWARE_CURRENT_VERSION |Current firmware version information. |"3000" |
+|DEVICE_FIRMWARE_NEW_VERSION |New firmware version information. |"3010" |
+|DEVICE_FIRMWARE_NEW_VERSION_EMPTINESS |New firmware data is not exist on the BLE device. |"3011" |
+|DEVICE_FIRMWARE_NEW_VERSION_EXISTENCE |New firmware data is exist on the BLE device. |"3012" |
+|DEVICE_FIRMWARE_SEQUENCE_NUMBER |Sequence number of new firmware data. |"3020" |
+|DEVICE_FIRMWARE_AVAILABLE_SEQUENCE_NUMBER |Sequence number of new firmware data on the BLE device. |"3021" |
+|DEVICE_FIRMWARE_DATA_LEFT_COUNT |Left count of the firmware data to be transmitted. |"3022" |
+|DEVICE_FIRMWARE_WRITABLE_SEQUENCE_NUMBER |Execute write property of sequence number. |"3023" |
+|DEVICE_FIRMWARE_DATA_STATUS |Firmware data status information. |"3030" |
+|DEVICE_FIRMWARE_DATA_STATUS_NORMAL |Firmware data status is normal. |"3031" |
+|DEVICE_FIRMWARE_DATA_STATUS_VALID |Firmware data is valid. |"3032" |
+|DEVICE_FIRMWARE_DATA_STATUS_INVALID |Firmware data is invalid. |"3033" |
+|DEVICE_FIRMWARE_UPGRADE_TYPE |Firmware upgrade(update) type information. |"3040" |
+|DEVICE_FIRMWARE_UPGRADE_TYPE_NORMAL |Firmware upgrade normal type. |"3041" |
+|DEVICE_FIRMWARE_UPGRADE_TYPE_FORCED |Firmware upgrade forced type. |"3042" |
+|DEVICE_FIRMWARE_STATUS |Firmware upgrade(update) status information. |"3050" |
+|DEVICE_FIRMWARE_STATUS_NORMAL |Firmware upgrade(update) status is normal. |"3051" |
+|DEVICE_FIRMWARE_STATUS_SUCCESSFUL_FINISH |Firmware upgrade(update) is finished successfully. |"3052" |
+|DEVICE_FIRMWARE_STATUS_ABNORMAL_FINISH |Firmware upgrade(update)is finished abnormally. |"3053" |
+|DEVICE_FIRMWARE_RESET |Reset BLE device. |"3060" |
+|DEVICE_INFORMATION_MANUFACTURER_NAME |BLE device manufacturer information. |"3100" |
+|DEVICE_INFORMATION_MODEL_NUMBER |BLE device model number information. |"3101" |
+|DEVICE_INFORMATION_SERIAL_NUMBER |BLE device serial number information. |"3102" |
+|DEVICE_EXTRA_DATA |etc. data. |"3200" |
+
+### 4.4. BLE FOTA Attributes
+
+|UUID |Attr. Name |Property |Note |
+|---|---|---|---|
 |00001800-0000-1000-8000-00805f9b34fb |Generic Access |- |Service |
 |00001801-0000-1000-8000-00805f9b34fb |Generic Attributes |- |Service |
 |000018ff-0000-1000-8000-00805f9b34fb |Firmware Upgrade Service|- |Service |
@@ -237,7 +255,7 @@ h3. 4.4. BLE FOTA Attributes
 |00002a25-0000-1000-8000-00805f9b34fb |Serial number |Read |Secondary service: Device information |
 |00002902-0000-1000-8000-00805f9b34fb |Client characteristic config |- |Descriptor |
 
-h3. 4.5. Methods Summary
+### 4.5. Methods Summary
 
 * [[BflAttributes class]]
 * [[BflCodeList class]]
