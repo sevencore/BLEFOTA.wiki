@@ -40,7 +40,7 @@
 |values |
 |---|
 |public static BflCodeList.BflErrorCode[] values()|
-| _Returns an array containing the constants of this enum type, in the order they are declared. This method may be |used to iterate over the constants as follows:_ |
+| _Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to iterate over the constants as follows:_ |
 |*Returns* :|
 |An array containing the constants of this enum type, in the order they are declared. |
 <pre><code class="java">
@@ -73,28 +73,30 @@ for (BflCodeList.BflErrorCode c : BflCodeList.BflErrorCode.values())
 
 #### - valueOf
 
-|_.valueOf |
-|public static BflCodeList.CharacteristicDeviceInfoIdxCode valueOf(java.lang.String name)
-_Returns the enum constant of this type with the specified name. The string must match exactly an identifier used to declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)_
-*Parameters* :
-name - the name of the enum constant to be returned.
-*Returns* :
-the enum constant with the specified name.
-*Throws* :
-java.lang.IllegalArgumentException - if this enum type has no constant with the specified name.
-java.lang.NullPointerException - if the argument is null. |
+|valueOf |
+|---|
+|public static BflCodeList.CharacteristicDeviceInfoIdxCode valueOf(java.lang.String name) |
+| _Returns the enum constant of this type with the specified name. The string must match exactly an identifier used to declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)_ |
+|*Parameters* :|
+|name - the name of the enum constant to be returned.|
+|*Returns* :|
+|the enum constant with the specified name.|
+|*Throws* :|
+|java.lang.IllegalArgumentException - if this enum type has no constant with the specified name.|
+|java.lang.NullPointerException - if the argument is null. |
 
 #### - values
 
-|_.values |
-|public static BflCodeList.CharacteristicDeviceInfoIdxCode[] values()
-_Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to iterate over the constants as follows:_
+|values |
+|---|
+|public static BflCodeList.CharacteristicDeviceInfoIdxCode[] values() |
+| _Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to iterate over the constants as follows:_ |
+|*Returns* :|
+|an array containing the constants of this enum type, in the order they are declared. |
 <pre><code class="java">
 for (BflCodeList.CharacteristicDeviceInfoIdxCode c : BflCodeList.CharacteristicDeviceInfoIdxCode.values())
     System.out.println(c);
 </code></pre>
-*Returns* :
-an array containing the constants of this enum type, in the order they are declared. |
 
 ---
 
@@ -102,7 +104,8 @@ an array containing the constants of this enum type, in the order they are decla
 
 ### Method Summary
 
-|_.Modifier and Type |_.Method |_.Description |_.Note |
+|Modifier and Type |Method |Description |Note |
+|---|---|---|---|
 |int |getCode() |Get code value. |
 |static BflCodeList.CharacteristicFotaIdxCode |valueOf(java.lang.String name) |Returns the enum constant of this with the specified name. | |
 |static BflCodeList.CharacteristicFotaIdxCode[] |values() | Returns the array containing the constants of this enum type, in the order they are declared. | |
@@ -111,36 +114,39 @@ an array containing the constants of this enum type, in the order they are decla
 
 #### - getCode
 
-|_.getCode |
-|public int getCode()
-_Get code value._
-*Returns* :
-Integer type index value. |
+|getCode |
+|---|
+|public int getCode()|
+| _Get code value._ |
+|*Returns* :|
+|Integer type index value. |
 
 #### - valueOf
 
-|_.valueOf |
-|public static BflCodeList.CharacteristicFotaIdxCode valueOf(java.lang.String name)
-_Returns the enum constant of this type with the specified name. The string must match exactly an identifier used to declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)_
-*Parameters* :
-name - the name of the enum constant to be returned.
-*Returns* :
-the enum constant with the specified name.
-*Throws* :
-java.lang.IllegalArgumentException - if this enum type has no constant with the specified name.
-java.lang.NullPointerException - if the argument is null. |
+|valueOf |
+|---|
+|public static BflCodeList.CharacteristicFotaIdxCode valueOf(java.lang.String name)|
+| _Returns the enum constant of this type with the specified name. The string must match exactly an identifier used to declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)_ |
+|*Parameters* :|
+|name - the name of the enum constant to be returned.|
+|*Returns* :|
+|the enum constant with the specified name.|
+|*Throws* :|
+|java.lang.IllegalArgumentException - if this enum type has no constant with the specified name.|
+|java.lang.NullPointerException - if the argument is null. |
 
 #### - values
 
-|_.values |
-|public static BflCodeList.CharacteristicFotaIdxCode[] values()
-_Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to iterate over the constants as follows:_
+|values |
+|---|
+|public static BflCodeList.CharacteristicFotaIdxCode[] values()|
+| _Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to iterate over the constants as follows:_ |
+|*Returns* :|
+|an array containing the constants of this enum type, in the order they are declared. |
 <pre><code class="java">
 for (BflCodeList.CharacteristicFotaIdxCode c : BflCodeList.CharacteristicFotaIdxCode.values())
     System.out.println(c);
 </code></pre>
-*Returns* :
-an array containing the constants of this enum type, in the order they are declared. |
 
 ---
 
@@ -148,7 +154,8 @@ an array containing the constants of this enum type, in the order they are decla
 
 ### Method Summary
 
-|_.Modifier and Type |_.Method |_.Description |_.Note |
+|Modifier and Type |Method |Description |Note |
+|---|---|---|---|
 |java.lang.String |getCode() |Get code value. | |
 |static BflCodeList.DownloadCode |valueOf(java.lang.String name) |Returns the enum constant of this type with the specified name. | |
 |static BflCodeList.DownlaodCode[] |values() |Returns an array containing the constants of this enum type, in the order they are declared. | |
@@ -157,36 +164,39 @@ an array containing the constants of this enum type, in the order they are decla
 
 #### - getCode
 
-|_.getCode |
-|public java.lang.String getCode()
-_Get code value._
-*Returns* :
-String type index value. |
+|getCode |
+|---|
+|public java.lang.String getCode()|
+| _Get code value._ |
+|*Returns* :|
+|String type index value. |
 
 #### - valueOf
 
-|_.valueOf |
-|public static BflCodeList.DownloadCode valueOf(java.lang.String name)
-_Returns the enum constant of this type with the specified name. The string must match exactly an identifier used to declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)_
-*Parameters* :
-name - the name of the enum constant to be returned.
-*Returns* :
-the enum constant with the specified name.
-*Throws* :
-java.lang.IllegalArgumentException - if this enum type has no constant with the specified name.
-java.lang.NullPointerException - if the argument is null. |
+|valueOf |
+|---|
+|public static BflCodeList.DownloadCode valueOf(java.lang.String name)|
+| _Returns the enum constant of this type with the specified name. The string must match exactly an identifier used to declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)_ |
+|*Parameters* :|
+|name - the name of the enum constant to be returned.|
+|*Returns* :|
+|the enum constant with the specified name.|
+|*Throws* :|
+|java.lang.IllegalArgumentException - if this enum type has no constant with the specified name.|
+|java.lang.NullPointerException - if the argument is null. |
 
 #### - values
 
-|_.values |
-|public static BflCodeList.DownloadCode[] values()
-_Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to iterate over the constants as follows:_
+|values |
+|---|
+|public static BflCodeList.DownloadCode[] values()|
+| _Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to iterate over the constants as follows:_ |
+|*Returns* :|
+|an array containing the constants of this enum type, in the order they are declared. |
 <pre><code class="java">
 for (BflCodeList.DownloadCode c : BflCodeList.DownloadCode.values())
     System.out.println(c);
 </code></pre>
-*Returns* :
-an array containing the constants of this enum type, in the order they are declared. |
 
 ---
 
@@ -194,7 +204,8 @@ an array containing the constants of this enum type, in the order they are decla
 
 ### Method Summary
 
-|_.Modifier and Type |_.Method |_.Description |_.Note |
+|Modifier and Type |Method |Description |Note |
+|---|---|---|---|
 |java.lang.String |getCode() |Get code value. | |
 |static BflCodeList.FirmwareDataCheckCode |valueOf(java.lang.String name) |Returns the enum constant of this type with the specified name. | |
 |static BflCodeList.FirmwareDataCheckCode[] |values() |Returns an array containing the constants of this enum type, in the order they are declared. | |
@@ -203,24 +214,25 @@ an array containing the constants of this enum type, in the order they are decla
 
 #### - getCode
 
-|_.getCode |
-|public java.lang.String getCode()
-_Get code value._
-*Returns* :
-String type index value. |
+|getCode |
+|---|
+|public java.lang.String getCode()|
+| _Get code value._ |
+|*Returns* :|
+|String type index value. |
 
 #### - valueOf
 
-|_.valueOf |
-|public static BflCodeList.FirmwareDataCheckCode valueOf(java.lang.String name)
-_Returns the enum constant of this type with the specified name. The string must match exactly an identifier used to declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)_
-*Parameters* :
-name - the name of the enum constant to be returned.
-*Returns* :
-the enum constant with the specified name.
-*Throws* :
-java.lang.IllegalArgumentException - if this enum type has no constant with the specified name.
-java.lang.NullPointerException - if the argument is null. |
+|valueOf |
+|public static BflCodeList.FirmwareDataCheckCode valueOf(java.lang.String name)|
+| _Returns the enum constant of this type with the specified name. The string must match exactly an identifier used to declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)_ |
+|*Parameters* :|
+|name - the name of the enum constant to be returned.|
+|*Returns* :|
+|the enum constant with the specified name.|
+|*Throws* :|
+|java.lang.IllegalArgumentException - if this enum type has no constant with the specified name.|
+|java.lang.NullPointerException - if the argument is null. |
 
 #### - values
 
